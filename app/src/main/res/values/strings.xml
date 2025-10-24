@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">CryptoTracker</string>
+    <string name="error_request_timeout">The request timed out.</string>
+    <string name="error_too_many_request">Oops, it seems you exceeded the limit for request.</string>
+    <string name="error_no_internet">Couldn\'t connect to the server. Kindly check your internet</string>
+    <string name="error_unknown">Something went wrong. Please try again later.</string>
+    <string name="error_serialization">Couldnt serialize or deserialize data.\n</string>
+    <string name="market_cap">Market Cap</string>
+    <string name="price">Price</string>
+    <string name="change_percent_last_24h">Change Last 24h</string>
+</resources>

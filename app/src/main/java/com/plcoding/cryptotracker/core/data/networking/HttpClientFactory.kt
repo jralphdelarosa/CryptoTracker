@@ -1,0 +1,44 @@
+package com.plcoding.cryptotracker.core.data.networking
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.DefaultRequest
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.plugins.logging.ANDROID
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.header
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.json.Json
+
+/**
+ * Created by John Ralph Dela Rosa on 10/20/2025.
+ */
+object HttpClientFactory {
+
+    fun create(engine: HttpClientEngine, apiKey: String): HttpClient{
+        return HttpClient(engine){
+            install(DefaultRequest){
+                header("Authorization", "Bearer $apiKey")
+            }
+            install(Logging){
+                level = LogLevel.ALL
+                logger = Logger.ANDROID
+            }
+            install(ContentNegotiation) {
+                json(
+                    json = Json {
+                        ignoreUnknownKeys = true
+                    }
+                )
+            }
+            defaultRequest {
+                contentType(ContentType.Application.Json)
+            }
+        }
+    }
+}
